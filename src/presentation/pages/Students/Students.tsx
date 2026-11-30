@@ -1,21 +1,22 @@
 import { MainLayout } from "../../components/layout/MainLayout";
 import { StudentsTable } from "./StudentsTable";
 import { StudentsForm } from "./StudentsForms";
+import { Card } from "../../components/ui/Card";
 export function Students() {
   return (
     /*Grid */
     <>
       <MainLayout>
-        <div className="grid grid-cols-1 gap-3">
+        <div className="component-container-grid-students">
           {/* Formulário */}
-          <div className="bg-white rounded-lg shadow p-4">
+          <Card>
             <StudentsForm />
-          </div>
+          </Card>
 
           {/* Tabela */}
-          <div className="bg-white rounded-lg shadow p-4">
+          <Card>
             <StudentsTable />
-          </div>
+          </Card>
         </div>
       </MainLayout>
     </>

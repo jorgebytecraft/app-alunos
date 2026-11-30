@@ -1,3 +1,5 @@
+import { Button } from "../ui/Button";
+
 //Flexbox Container
 export function Header() {
   return (
@@ -26,20 +28,7 @@ export function Header() {
           "
         />
 
-        <button
-          className="
-            rounded-lg
-            bg-blue-600
-            px-4
-            py-2
-            font-medium
-            text-white
-            transition-colors
-            hover:bg-blue-700
-          "
-        >
-          Buscar
-        </button>
+        <Button>Buscar</Button>
       </div>
     </header>
   );

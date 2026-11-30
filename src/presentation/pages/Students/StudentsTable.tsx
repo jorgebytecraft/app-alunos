@@ -1,7 +1,9 @@
+import { Button } from "../../components/ui/Button";
+
 export function StudentsTable() {
   return (
     <>
-      <div className="flex flex-column items-center text-center">
+      <div className="component-container-table">
         <table className="border-2 w-full p-4">
           <thead className="border-2">
             <tr>
@@ -22,9 +24,9 @@ export function StudentsTable() {
               <td>jose@gmail.com</td>
               <td>20-10-2001</td>
               <td>12345678912345</td>
-              <button className="bg-red-600 text-white m-2 px-2 py-2 rounded-lg hover:bg-red-700">
+              <Button className="bg-red-600 m-2 px-2  hover:bg-red-700">
                 Deletar
-              </button>
+              </Button>
             </tr>
           </tbody>
         </table>

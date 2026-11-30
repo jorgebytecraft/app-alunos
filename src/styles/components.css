@@ -20,3 +20,34 @@
 .component-container-search {
   @apply flex items-center gap-4;
 }
+
+/*StudentsForms*/
+.component-container-grid-form {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-4 bg-white p-6 rounded-xl shadow;
+}
+.component-container-botton {
+  @apply flex flex-row md:col-span-2;
+}
+
+/*StudentsTable*/
+.component-container-table {
+  @apply flex flex-col md:flex-row items-center text-center overflow-x-auto;
+}
+
+/*Home*/
+.component-container-saudantion {
+  @apply shadow p-3;
+}
+
+.component-container-grid-apresetion {
+  @apply grid grid-cols-1 md:grid-cols-3 gap-4;
+}
+
+.component-container-lists {
+  @apply flex flex-row gap-3;
+}
+
+/*Students*/
+.component-container-grid-students {
+  @apply grid grid-cols-1 gap-3;
+}

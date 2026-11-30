@@ -1,4 +1,5 @@
 import { MainLayout } from "../../components/layout/MainLayout";
+import { Card } from "../../components/ui/Card";
 import { Link } from "react-router-dom";
 
 export function Home() {
@@ -23,33 +24,31 @@ export function Home() {
       <MainLayout>
         <div className="space-y-6">
           {/* Saudação */}
-          <div>
+          <div className="component-container-saudantion">
             <h1 className="text-2xl font-bold">Olá, Professor</h1>
             <p className="text-gray-500">
               Visão geral do seu sistema de alunos
             </p>
           </div>
 
-          {/* Cards de resumo */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-white p-6 rounded-xl shadow">
+          {/* Apresentação */}
+          <div className="component-container-grid-apresetion">
+            <Card className="border-l-4 border-blue-500">
               <p className="text-gray-500">Total de Alunos</p>
               <p className="text-3xl font-bold">{totalAlunos}</p>
-            </div>
-
-            <div className="bg-white p-6 rounded-xl shadow">
+            </Card>
+            <Card className="border-l-4 border-red-500">
               <p className="text-gray-500">Total de Cursos</p>
               <p className="text-3xl font-bold">{totalCursos}</p>
-            </div>
-
-            <div className="bg-white p-6 rounded-xl shadow">
+            </Card>
+            <Card className="border-l-4 border-black">
               <p className="text-gray-500">Novos Hoje</p>
               <p className="text-3xl font-bold">{novosHoje}</p>
-            </div>
+            </Card>
           </div>
 
-          {/* Ações rápidas */}
-          <div className="flex gap-3">
+          {/* Ver Lista */}
+          <div className="component-container-lists">
             <Link
               to="/students"
               className="bg-white border px-4 py-2 rounded-lg"
@@ -59,7 +58,7 @@ export function Home() {
           </div>
 
           {/* Últimos alunos */}
-          <div className="bg-white p-6 rounded-xl shadow">
+          <Card className="mt-4">
             <h2 className="font-bold mb-4">Últimos Alunos</h2>
 
             <div className="space-y-3">
@@ -80,7 +79,7 @@ export function Home() {
                 </div>
               ))}
             </div>
-          </div>
+          </Card>
         </div>
       </MainLayout>
     </>
