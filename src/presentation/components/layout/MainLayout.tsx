@@ -1,7 +1,8 @@
 import { ReactNode } from "react";
-import { Header } from "./Header";
-import { Sidebar } from "./Sidebar";
-import { Container } from "./Container";
+
+import { Header } from "@/presentation/components/layout/Header";
+import { Sidebar } from "@/presentation/components/layout/Sidebar";
+import { Container } from "@/presentation/components/layout/Container";
 
 type LayoutProps = {
   children: ReactNode;

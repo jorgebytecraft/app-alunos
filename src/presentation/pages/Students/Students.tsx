@@ -1,8 +1,21 @@
-import { MainLayout } from "../../components/layout/MainLayout";
-import { StudentsTable } from "./StudentsTable";
-import { StudentsForm } from "./StudentsForms";
+import { useState } from "react";
+
+import { MainLayout } from "@/presentation/components/layout/MainLayout";
+import { StudentsTable } from "@/presentation/pages/Students/components/StudentsTable";
+import { StudentsForm } from "@/presentation/pages/Students/components/StudentsForms";
+import { Student } from "@/domain/entities/Student";
 import { Card } from "../../components/ui/Card";
+
 export function Students() {
+  const [students, setStudents] = useState<Student[]>([]);
+
+  function handleAddStudent(newStudent: Student) {
+    setStudents((prev) => [...prev, newStudent]);
+  }
+
+  function handleDeleteStudent(id: string) {
+    setStudents((prev) => prev.filter((s) => s.id !== id));
+  }
   return (
     /*Grid */
     <>
@@ -10,12 +23,15 @@ export function Students() {
         <div className="component-container-grid-students">
           {/* Formulário */}
           <Card>
-            <StudentsForm />
+            <StudentsForm onAddStudent={handleAddStudent} />
           </Card>
 
           {/* Tabela */}
           <Card>
-            <StudentsTable />
+            <StudentsTable
+              students={students}
+              onDeleteStudent={handleDeleteStudent}
+            />
           </Card>
         </div>
       </MainLayout>

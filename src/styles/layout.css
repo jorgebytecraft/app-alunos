@@ -8,7 +8,7 @@
 
 /*SideBar*/
 .area-container-sidebar {
-  @apply flex flex-col w-64 min-h-screen bg-zinc-950 text-white p-4 shadow-xl;
+  @apply flex flex-col w-64 min-h-[calc(100vh-4rem)] bg-zinc-950 text-white p-4 shadow-xl;
 }
 
 /*Header*/
@@ -18,5 +18,5 @@
 
 /*Container*/
 .area-container-container {
-  @apply flex-1 flex-row bg-slate-100 p-6;
+  @apply flex-1 flex flex-col bg-slate-100 p-6;
 }

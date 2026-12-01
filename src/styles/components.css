@@ -31,7 +31,7 @@
 
 /*StudentsTable*/
 .component-container-table {
-  @apply flex flex-col md:flex-row items-center text-center overflow-x-auto;
+  @apply w-full bg-white rounded-xl shadow overflow-x-auto text-center;
 }
 
 /*Home*/

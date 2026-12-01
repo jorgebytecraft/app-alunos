@@ -1,6 +1,7 @@
-import { MainLayout } from "../../components/layout/MainLayout";
-import { Card } from "../../components/ui/Card";
 import { Link } from "react-router-dom";
+
+import { MainLayout } from "@/presentation/components/layout/MainLayout";
+import { Card } from "@/presentation/components/ui/Card";
 
 export function Home() {
   const totalAlunos = 12;

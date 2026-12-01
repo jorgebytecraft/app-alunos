@@ -8,12 +8,12 @@ export function Input(props: InputProps) {
       type="text"
       {...props}
       className="
-        w-full 
-        border 
-        rounded-lg 
-        px-3 
+        w-full
+        border
+        rounded-lg
+        px-3
         py-2
-        "
+      "
     />
   );
 }

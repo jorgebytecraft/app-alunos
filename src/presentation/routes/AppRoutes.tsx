@@ -1,7 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 
-import { Home } from "../pages/Home/Home";
-import { Students } from "../pages/Students/Students";
+import { Home } from "@/presentation/pages/Home/Home";
+import { Students } from "@/presentation/pages/Students/Students";
 
 export function AppRoutes() {
   return (

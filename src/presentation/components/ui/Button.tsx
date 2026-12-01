@@ -1,12 +1,13 @@
-type ButtonProps = {
-  children: React.ReactNode;
-  type?: "button" | "submit";
-  className?: string;
+import { ButtonHTMLAttributes, ReactNode } from "react";
+
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  children: ReactNode;
 };
 export function Button({
   children,
   type = "button",
   className = "",
+  ...rest
 }: ButtonProps) {
   return (
     <>
@@ -22,6 +23,7 @@ export function Button({
             transition-colors
             hover:bg-blue-700
             ${className}`}
+        {...rest}
       >
         {children}
       </button>
