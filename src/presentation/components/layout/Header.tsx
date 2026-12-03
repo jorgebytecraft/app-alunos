@@ -1,7 +1,15 @@
+import { useState } from "react";
 import { Button } from "@/presentation/components/ui/Button";
 
+type HeaderProps = {
+  showSearch?: boolean;
+  onSearch?: (term: string) => void;
+};
+
 //Flexbox Container
-export function Header() {
+export function Header({ showSearch = true, onSearch }: HeaderProps) {
+  const [search, setSearch] = useState("");
+
   return (
     /* Flexbox Container */
     <header className="area-container-header">
@@ -11,10 +19,13 @@ export function Header() {
         <span className="text-xs text-zinc-500">Bem-vindo de volta, Jorge</span>
       </div>
       {/* Flexbox Componente Direita - Botão de Pesquisa da página */}
-      <div className="component-container-search">
-        <input
-          placeholder="Buscar aluno..."
-          className="
+      {showSearch && (
+        <div className="component-container-search">
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Buscar aluno..."
+            className="
             w-64
             rounded-lg
             border
@@ -26,10 +37,11 @@ export function Header() {
             focus:ring-2
             focus:ring-blue-200
           "
-        />
+          />
 
-        <Button>Buscar</Button>
-      </div>
+          <Button onClick={() => onSearch?.(search)}>Buscar</Button>
+        </div>
+      )}
     </header>
   );
 }

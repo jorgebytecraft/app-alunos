@@ -1,69 +1,202 @@
-# React + TypeScript + Vite
+# 🎓 App Alunos
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sistema de gerenciamento de alunos desenvolvido com React, TypeScript e Tailwind CSS, utilizando uma arquitetura organizada em camadas inspirada nos conceitos de Clean Architecture.
 
-Currently, two official plugins are available:
+## 📋 Sobre o Projeto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+O App Alunos é uma aplicação web para cadastro, consulta e gerenciamento de alunos.
 
-## Expanding the ESLint configuration
+O projeto foi desenvolvido com foco em:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Componentização
+- Reutilização de código
+- Arquitetura escalável
+- Integração com API REST
+- Boas práticas de TypeScript
+- Interface moderna com Tailwind CSS
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## 🚀 Funcionalidades
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- ✅ Cadastro de alunos
+- ✅ Listagem de alunos
+- ✅ Exclusão de alunos
+- ✅ Integração com API REST
+- ✅ Dashboard com métricas
+- ✅ Exibição dos últimos alunos cadastrados
+- ✅ Componentes reutilizáveis
+- ✅ Busca de alunos
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+### Front-end
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Axios
+- React Router DOM
+
+### Back-end
+
+- API REST
+- Flask
+
+---
+
+## 📁 Estrutura do Projeto
+
+```text
+src/
+│
+├── application/
+│   └── students/
+│       ├── studentService.ts
+│       └── useStudents.ts
+│
+├── domain/
+│   ├── entities/
+│   │   └── Student.ts
+│   │
+│   └── types/
+│
+├── infrastructure/
+│   ├── api/
+│   │   └── api.ts
+│   │
+│   └── dto/
+│       └── StudentApiResponse.ts
+│
+├── presentation/
+│   ├── components/
+│   │   ├── layout/
+│   │   └── ui/
+│   │
+│   ├── pages/
+│   │   ├── Home/
+│   │   └── Students/
+│   │
+│   └── routes/
+│
+└── styles/
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🏗️ Arquitetura
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+O projeto segue uma divisão em camadas:
+
+### Domain
+
+Contém entidades e regras de negócio.
+
+```text
+Student
 ```
+
+### Application
+
+Contém hooks e casos de uso da aplicação.
+
+```text
+useStudents
+studentService
+```
+
+### Infrastructure
+
+Responsável pela comunicação com a API.
+
+```text
+Axios
+DTOs
+API REST
+```
+
+### Presentation
+
+Responsável pela interface do usuário.
+
+```text
+Pages
+Components
+Layouts
+UI
+```
+
+---
+
+## 🔗 Integração com API
+
+Configuração da API:
+
+```ts
+import axios from "axios";
+
+export const api = axios.create({
+  baseURL: "http://127.0.0.1:5000/escola",
+});
+```
+
+---
+
+## ▶️ Como Executar
+
+### Clonar repositório
+
+```bash
+git clone <url-do-repositorio>
+```
+
+### Instalar dependências
+
+```bash
+npm install
+```
+
+### Executar projeto
+
+```bash
+npm run dev
+```
+
+### Executar API
+
+Certifique-se de que a API Flask esteja executando:
+
+```bash
+http://127.0.0.1:5000/escola
+```
+
+---
+
+## 📸 Telas
+
+### Dashboard
+
+- Total de alunos
+- Total de cursos
+- Últimos alunos cadastrados
+
+### Gestão de Alunos
+
+- Cadastro
+- Listagem
+- Exclusão
+
+---
+
+## 👨‍💻 Autor
+
+Desenvolvido por Jorge como projeto de estudos em:
+
+- React
+- TypeScript
+- Tailwind CSS
+- Arquitetura Front-end
+- Integração com APIs REST

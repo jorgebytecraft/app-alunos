@@ -1,31 +1,28 @@
-import { useState } from "react";
-
 import { MainLayout } from "@/presentation/components/layout/MainLayout";
 import { StudentsTable } from "@/presentation/pages/Students/components/StudentsTable";
 import { StudentsForm } from "@/presentation/pages/Students/components/StudentsForms";
-import { Student } from "@/domain/entities/Student";
 import { Card } from "../../components/ui/Card";
+import { useStudents } from "@/application/students/useStudents";
 
 export function Students() {
-  const [students, setStudents] = useState<Student[]>([]);
+  const { students, loading, addStudent, removeStudent } = useStudents();
 
-  function handleAddStudent(newStudent: Student) {
-    setStudents((prev) => [...prev, newStudent]);
+  async function handleDeleteStudent(id: string) {
+    await removeStudent(id);
   }
 
-  function handleDeleteStudent(id: string) {
-    setStudents((prev) => prev.filter((s) => s.id !== id));
+  if (loading) {
+    return <p>Carregando.....</p>;
   }
+
   return (
-    /*Grid */
     <>
-      <MainLayout>
+      <MainLayout showSearch={false}>
         <div className="component-container-grid-students">
           {/* Formulário */}
           <Card>
-            <StudentsForm onAddStudent={handleAddStudent} />
+            <StudentsForm onAddStudent={addStudent} />
           </Card>
-
           {/* Tabela */}
           <Card>
             <StudentsTable

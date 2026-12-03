@@ -1,28 +1,41 @@
 import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
 
 import { MainLayout } from "@/presentation/components/layout/MainLayout";
 import { Card } from "@/presentation/components/ui/Card";
-
+import { useStudents } from "@/application/students/useStudents";
+import { Student } from "@/domain/entities/Student";
 export function Home() {
-  const totalAlunos = 12;
-  const totalCursos = 4;
-  const novosHoje = 2;
+  const { students, loading } = useStudents();
 
-  const ultimosAlunos = [
-    {
-      id: 1,
-      name: "Jorge Borges",
-      email: "jorge@teste.com",
-      course: "React",
-      dateBirth: "20-10-2001",
-      cnpj: "12345678912345",
-    },
-  ];
+  const [filteredStudents, setFilteredStudents] = useState<Student[]>([]);
+
+  useEffect(() => {
+    setFilteredStudents(students);
+  }, [students]);
+
+  function handleSearch(term: string) {
+    const filtered = students.filter(
+      (student) =>
+        student.name.toLowerCase().includes(term.toLowerCase()) ||
+        student.email.toLowerCase().includes(term.toLowerCase()) ||
+        student.course.toLowerCase().includes(term.toLowerCase()),
+    );
+    setFilteredStudents(filtered);
+  }
+
+  if (loading) {
+    return <p>Carregando</p>;
+  }
+
+  const totalAlunos = students.length;
+  const totalCursos = new Set(students.map((estudante) => estudante.course))
+    .size;
 
   /*Grid */
   return (
     <>
-      <MainLayout>
+      <MainLayout showSearch={true} onSearch={handleSearch}>
         <div className="space-y-6">
           {/* Saudação */}
           <div className="component-container-saudantion">
@@ -42,10 +55,6 @@ export function Home() {
               <p className="text-gray-500">Total de Cursos</p>
               <p className="text-3xl font-bold">{totalCursos}</p>
             </Card>
-            <Card className="border-l-4 border-black">
-              <p className="text-gray-500">Novos Hoje</p>
-              <p className="text-3xl font-bold">{novosHoje}</p>
-            </Card>
           </div>
 
           {/* Ver Lista */}
@@ -63,9 +72,9 @@ export function Home() {
             <h2 className="font-bold mb-4">Últimos Alunos</h2>
 
             <div className="space-y-3">
-              {ultimosAlunos.map((aluno) => (
+              {filteredStudents.slice(-5).map((aluno) => (
                 <div
-                  key={aluno.email}
+                  key={aluno.id}
                   className="flex justify-between border-b pb-2"
                 >
                   <div>

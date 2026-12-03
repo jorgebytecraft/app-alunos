@@ -6,11 +6,17 @@ import { Container } from "@/presentation/components/layout/Container";
 
 type LayoutProps = {
   children: ReactNode;
+  showSearch?: boolean;
+  onSearch?: (term: string) => void;
 };
-export function MainLayout({ children }: LayoutProps) {
+export function MainLayout({
+  children,
+  showSearch = true,
+  onSearch,
+}: LayoutProps) {
   return (
     <div className="area-layout">
-      <Header />
+      <Header showSearch={showSearch} onSearch={onSearch} />
       {/* Flexbox Container */}
       <div className="area-container-layout">
         <Sidebar />
