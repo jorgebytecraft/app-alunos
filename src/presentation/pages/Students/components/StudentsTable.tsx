@@ -1,6 +1,9 @@
+/* Componente Tabela */
+/* Componente Pai StudentsTable */
 import { Button } from "@/presentation/components/ui/Button";
 import { Student } from "@/domain/entities/Student";
 
+/* Props */
 type StudentsTableProps = {
   students: Student[];
   onDeleteStudent: (id: string) => void;
@@ -17,6 +20,7 @@ export function StudentsTable({
       </p>
     );
   }
+  /* Layout */
   return (
     <>
       <div className="component-container-table">

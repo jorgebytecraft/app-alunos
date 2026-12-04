@@ -1,3 +1,5 @@
+/* Página Home */
+/* Componente Pai Home */
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 
@@ -7,14 +9,18 @@ import { useStudents } from "@/application/students/useStudents";
 import { Student } from "@/domain/entities/Student";
 
 export function Home() {
-  const { students, loading } = useStudents();
+  /* Estado e Comportamentos */
 
+  /* Estado */
+  const { students, loading } = useStudents();
   const [filteredStudents, setFilteredStudents] = useState<Student[]>([]);
 
+  /* Ciclo de Vida */
   useEffect(() => {
     setFilteredStudents(students);
   }, [students]);
 
+  /* Comportamentos */
   function handleSearch(term: string) {
     const filtered = students.filter(
       (student) =>
@@ -33,9 +39,12 @@ export function Home() {
   const totalCursos = new Set(students.map((estudante) => estudante.course))
     .size;
 
-  /*Grid */
+  /* Layout */
   return (
     <>
+      {/* Grid Principal */}
+
+      {/*Componente Filho MainLayout*/}
       <MainLayout showSearch={true} onSearch={handleSearch}>
         <div className="space-y-6">
           {/* Saudação */}

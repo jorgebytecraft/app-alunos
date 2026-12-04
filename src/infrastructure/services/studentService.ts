@@ -1,10 +1,18 @@
+/* Comunicação HTTP Desserializacao e Serializacao*/
+
 import { api } from "@/infrastructure/api/api";
 import { StudentApiResponse } from "@/domain/types/StudentApiResponse";
 import { Student } from "@/domain/entities/Student";
 
+/* Request HTTP */
 export async function getStudents(): Promise<Student[]> {
+  // Realiza a busca dos alunos na API
   const response = await api.get<StudentApiResponse[]>("");
 
+  /* Desserialização */
+
+  // Converte o DTO recebido da API
+  // para a Entidade utilizada pela aplicação
   return response.data.map((student) => ({
     id: String(student.id),
     name: student.nome,
@@ -16,6 +24,10 @@ export async function getStudents(): Promise<Student[]> {
 }
 
 export async function createStudent(student: Student) {
+  /* Serialização */
+
+  // Converte a Entidade da aplicação
+  // para o formato esperado pela API
   const response = await api.post("", {
     nome: student.name,
     email: student.email,

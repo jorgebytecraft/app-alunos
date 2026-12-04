@@ -1,3 +1,5 @@
+/* Roteamento */
+
 import { Routes, Route } from "react-router-dom";
 
 import { Home } from "@/presentation/pages/Home/Home";

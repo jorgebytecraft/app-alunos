@@ -1,5 +1,5 @@
-/*API Response*/
-
+/*DTO API Response*/
+// Representa a estrutura dos dados recebidos da API
 export interface StudentApiResponse {
   id: number;
   nome: string;

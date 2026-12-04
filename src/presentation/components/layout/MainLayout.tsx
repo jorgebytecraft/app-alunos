@@ -1,3 +1,4 @@
+/*Componente Pai MainLayout*/
 import { ReactNode, useState } from "react";
 import { Menu } from "lucide-react";
 
@@ -17,9 +18,14 @@ export function MainLayout({
 }: LayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   return (
+    /* Grid Layout */
     <div className="area-layout">
+      {/* Flexbox Container */}
+
+      {/* Componente Filho - Header */}
       <Header showSearch={showSearch} onSearch={onSearch} />
-      {/*Botao Hamburger */}
+
+      {/* Flexbox Componente  - Botao Hamburger */}
       <button
         className="md:hidden m-1 bg-white p-2 rounded-lg shadow"
         onClick={() => setSidebarOpen(true)}
@@ -35,9 +41,12 @@ export function MainLayout({
       )}
 
       {/* Flexbox Container */}
+
+      {/* Componente Filho - Sidebar */}
       <div className="area-container-layout">
         <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
 
+        {/* Componente Filho - Container*/}
         <Container>{children}</Container>
       </div>
     </div>

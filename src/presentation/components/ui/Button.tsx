@@ -1,5 +1,7 @@
+/* UI Component */
 import { ButtonHTMLAttributes, ReactNode } from "react";
 
+/* Props */
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   children: ReactNode;
 };
@@ -9,6 +11,7 @@ export function Button({
   className = "",
   ...rest
 }: ButtonProps) {
+  /* Renderização */
   return (
     <>
       <button

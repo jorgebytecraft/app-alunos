@@ -13,12 +13,12 @@ export function Header({ showSearch = true, onSearch }: HeaderProps) {
   return (
     /* Flexbox Container */
     <header className="area-container-header">
-      {/* Flexbox Componente Esquerda - Título da página */}
+      {/* Flexbox Componente - Título da página */}
       <div className="component-container-title">
         <h1 className="font-bold text-lg">Dashboard</h1>
         <span className="text-xs text-zinc-500">Bem-vindo de volta, Jorge</span>
       </div>
-      {/* Flexbox Componente Direita - Botão de Pesquisa da página */}
+      {/* Flexbox Componente - Botão de Pesquisa da página */}
       {showSearch && (
         <div className="component-container-search">
           <input
