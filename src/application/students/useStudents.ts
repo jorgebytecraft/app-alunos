@@ -1,7 +1,12 @@
+/*Estados e Comportamentos */
 import { useEffect, useState } from "react";
 
 import { Student } from "@/domain/entities/Student";
-import { getStudents, createStudent, deleteStudent } from "./studentService";
+import {
+  getStudents,
+  createStudent,
+  deleteStudent,
+} from "../../infrastructure/services/studentService";
 
 export function useStudents() {
   const [students, setStudents] = useState<Student[]>([]);

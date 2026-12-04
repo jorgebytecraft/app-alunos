@@ -1,14 +1,14 @@
 /*MainLayout*/
 .area-layout {
-  @apply min-h-screen bg-slate-100;
+  @apply min-h-screen bg-slate-100 overflow-x-hidden;
 }
 .area-container-layout {
-  @apply flex flex-row flex-wrap;
+  @apply flex flex-row flex-wrap min-h-screen;
 }
 
 /*SideBar*/
 .area-container-sidebar {
-  @apply flex flex-col w-64 min-h-[calc(100vh-4rem)] bg-zinc-950 text-white p-4 shadow-xl;
+  @apply flex flex-col w-64 bg-zinc-950 text-white p-4 shadow-xl min-h-screen;
 }
 
 /*Header*/

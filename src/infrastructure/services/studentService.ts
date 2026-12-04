@@ -1,5 +1,5 @@
 import { api } from "@/infrastructure/api/api";
-import { StudentApiResponse } from "@/infrastructure/dto/StudentApiResponse";
+import { StudentApiResponse } from "@/domain/types/StudentApiResponse";
 import { Student } from "@/domain/entities/Student";
 
 export async function getStudents(): Promise<Student[]> {

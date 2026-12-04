@@ -5,6 +5,7 @@ import { MainLayout } from "@/presentation/components/layout/MainLayout";
 import { Card } from "@/presentation/components/ui/Card";
 import { useStudents } from "@/application/students/useStudents";
 import { Student } from "@/domain/entities/Student";
+
 export function Home() {
   const { students, loading } = useStudents();
 

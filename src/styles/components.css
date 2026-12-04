@@ -31,7 +31,7 @@
 
 /*StudentsTable*/
 .component-container-table {
-  @apply w-full bg-white rounded-xl shadow overflow-x-auto text-center;
+  @apply w-full bg-white rounded-xl shadow overflow-x-auto text-center overflow-y-auto max-h-screen;
 }
 
 /*Home*/
